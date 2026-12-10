@@ -37,15 +37,10 @@ $kitnets = [
         "descricao" => "Ótima localizaçao"
 
     ],
-    [
-        "nome" => "Kitnet Gratis",
-        "local" => "Piraquara - colonia",
-        "preco" => 000,
-        "imagem" =>"https://i0.wp.com/apublica.org/wp-content/uploads/2020/05/a-pior-prisao-do-rio-de-janeiro-em-tempos-de-coronavirus-img1.jpg?fit=893%2C816&ssl=1",
-        "descricao" => "ambiente seguro e moderno , bem  arejado."
+    
+       
 
-
-    ],
+    
     [
         
          "nome" => "Kitnet de Alvenaria",
