@@ -1,0 +1,344 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f6fa;
+    color: #333;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.banner {
+    min-height: 400px;
+    background: linear-gradient(
+        rgba(0,0,0,.55),
+        rgba(0,0,0,.55)
+    ), url("https://idealiza3d.com.br/wp-content/uploads/2024/09/4.FACHADA-ID14-scaled.webp");
+
+    background-position: center;
+    background-size: cover;
+
+    display: flex;
+    align-items: center;
+    padding: 50px 10%;
+    color: white;
+}
+
+.banner h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #0369a1;
+}
+
+.btn-interesse {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25d366;
+}
+
+.btn-interesse:hover {
+    background: #1ebe5d;
+}
+
+.icone-interesse {
+    width: 18px;
+    height: 18px;
+    fill: #fbbf24;
+}
+
+.whatsapp-flutuante {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #25d366;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .25);
+}
+
+.whatsapp-flutuante:hover {
+    background: #1ebe5d;
+}
+
+.whatsapp-flutuante svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.pesquisa {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.pesquisa h2,
+.imoveis h2 {
+    margin-bottom: 25px;
+}
+
+.filtros {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filtros input,
+.filtros select {
+    padding: 14px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.filtros button {
+    background: #172554;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.imoveis {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 3px 15px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-imagens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.card-imagens img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.card-imagens img:only-child {
+    grid-column: 1 / -1;
+    height: 210px;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h3 {
+    margin-bottom: 12px;
+}
+
+.card-info p {
+    margin: 12px 0;
+    line-height: 1.5;
+}
+
+.card-info h2 {
+    color: #0284c7;
+    margin: 15px 0;
+}
+
+.card-info small {
+    font-size: 13px;
+    color: #777;
+}
+
+.local {
+    color: #64748b;
+}
+
+.sobre,
+.contato {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.sobre {
+    background: white;
+}
+
+.sobre p,
+.contato p {
+    max-width: 600px;
+    margin: 15px auto 25px;
+    line-height: 1.7;
+}
+
+.contato {
+    background: #e0f2fe;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .banner h1 {
+        font-size: 32px;
+    }
+
+    .filtros input,
+    .filtros select,
+    .filtros button {
+        width: 100%;
+    }
+}
+
+.campo {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-contato {
+    max-width: 500px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+    text-align: left;
+}
+
+.form-contato label {
+    font-weight: bold;
+    color: #172554;
+}
+
+.form-contato textarea {
+    resize: vertical;
+}
+
+.acoes-contato {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.consentimento {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: normal !important;
+}
+
+.consentimento input {
+    margin-top: 3px;
+}
+
+.contato-instrucao,
+.contato-imovel {
+    margin: 0 auto 18px;
+    max-width: 500px;
+    line-height: 1.5;
+}
+
+.contato-erro {
+    max-width: 500px;
+    margin: 0 auto 18px;
+    color: #b91c1c;
+    font-weight: bold;
+}
