@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prime Imoveis Locaçoes - Aluguel de Kitnets</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Prime<span> Imovéis Locaçoes</span></div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#imoveis">Kitnets</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<section class="banner" id="inicio">
+    <div class="banner-content">
+        <h1>Encontre sua nova kitnet!</h1>
+
+        <p>Seu novo lar está a poucos cliques de distância.</p>
+
+        <a href="#imoveis" class="btn">Ver imóveis</a>
+    </div>
+</section>
+
+<section class="pesquisa">
+    <h2>Encontre sua kitnet ideal</h2>
+
+    <div class="filtros">
+        <input type="text" id="busca"
+            placeholder="Digite a cidade ou bairro">
+
+        <select id="preco">
+            <option value="">Todos os preços</option>
+            <option value="800">Até R$ 800</option>
+            <option value="1000">Até R$ 1.000</option>
+            <option value="1500">Até R$ 1.500</option>
+            <option value="500">Até R$ 500</option>
+            <option value="2000">Até R$ 2.000</option>
+        </select>
+
+        <button onclick="filtrar()">Pesquisar</button>
+    </div>
+</section>
+
+<section class="imoveis" id="imoveis">
+    <h2>Kitnets disponíveis</h2>
+    <div class="cards" id="lista-imoveis"></div>
+</section>
+
+<section class="sobre" id="sobre">
+    <h2>Sobre a Prime Imoveis</h2>
+
+    <p>
+        Nossa missão é ajudar você a encontrar um lugar confortável,
+        seguro e com preço acessível para morar.
+    </p>
+</section>
+
+<section class="contato" id="contato">
+    <h2>Quer anunciar sua kitnet?</h2>
+
+    <p>Cadastre seu imóvel e encontre novos interessados.</p>
+
+    <a href="cadastro.php" class="btn">Cadastrar imóvel</a>
+</section>
+
+<a class="whatsapp-flutuante"
+   href="https://wa.me/5541998542196?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20im%C3%B3veis%20dispon%C3%ADveis."
+   target="_blank"
+   rel="noopener"
+   aria-label="Falar no WhatsApp">
+    <span>WhatsApp</span>
+</a>
+
+<footer>
+    <p>© 2026 Kitnet Fácil - Todos os direitos reservados.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    const imoveisIniciais = [
+        {
+            nome: "Kitnet Centro",
+            local: "Curitiba - Portão",
+            preco: 1850,
+            imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwCMXRbzaWyUoCMMHnZ11GVlATwtJdC0wNOhOl4h_zAw&s=10",
+            descricao: "Kitnet mobiliada, com banheiro e cozinha."
+        },
+        {
+            nome: "Kitnet Simples",
+            local: "Curitiba - fazendinha",
+            preco: 1300,
+            imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrrFU7kXUYA6c_-aO2s0px4bWBXdItBu2gFpHPnvPsNg&s=10",
+            descricao: "Kitnet mobiliada, com banheiro e cozinha."
+        },
+        {
+            nome: "Kitnet Moderna",
+            local: "Curitiba - Santa Felicidade",
+            preco: 2000,
+            imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi38bRXAn4SLuKuzrqjOZUHakRfpOzrXlJy7qdVq2wWg&s=10",
+            descricao: "Ambiente moderno, confortável e espaçoso."
+        },
+        {
+            nome: "Kitnet Econômica",
+            local: "Curitiba  - Barrerinha",
+            preco: 800,
+            imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3jI-viEKWGNqnzc-WjWlhpX80G_94av8m0xMXeAdymw&s=10",
+            descricao: "Ótima opção para estudantes e trabalhadores."
+        },
+        {
+            nome: "Kitnet de Madeira",
+            local: "Colombo  - Maracanã",
+            preco: 1000,
+            imagem: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVqD6Mw6S6mT0k5KjW1ujmlLXiSnI7JMLSFSaKtUg63VQMQHUxy_Pp-g0&s=10",
+            descricao: "Ótima localizaçao"
+        },
+        {
+            nome: "Kitnet Gratis",
+            local: "Piraquara - colonia",
+            preco: 0,
+            imagem: "https://i0.wp.com/apublica.org/wp-content/uploads/2020/05/a-pior-prisao-do-rio-de-janeiro-em-tempos-de-coronavirus-img1.jpg?fit=893%2C816&ssl=1",
+            descricao: "ambiente seguro e moderno , bem  arejado."
+        },
+        {
+            nome: "Kitnet de Alvenaria",
+            local: "Curitiba  - Xaxim",
+            preco: 1600,
+            imagem: "https://static.arboimoveis.com.br/CA0157_RILJ/640x480/casa-com-3-dormitorios-para-alugar-por-r-3-000-mes-cajueiros-marica-rj1684012000276bqejt.jpg",
+            descricao: "Preços acessiveis"
+        },
+        {
+            nome: "Apartamento a venda ",
+            local: "Curitiba  - Pinheirinho",
+            preco: 160000,
+            imagem: "https://storage.robustcrm.com.br/souzagomes/files/imoveis__condominios/2885/media/gloria-tower-residence-jardim-gloria-juiz-de-fora-mg--66bda264--small.jpg",
+            descricao: "Preços acessiveis"
+        }
+    ];
+
+    const listaImoveis = document.getElementById("lista-imoveis");
+
+    function adicionarImovel(imovel) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.local = String(imovel.local || "");
+        card.dataset.preco = String(Number(imovel.preco) || 0);
+
+        const imagens = Array.isArray(imovel.imagens) && imovel.imagens.length
+            ? imovel.imagens
+            : (imovel.imagem ? [imovel.imagem] : []);
+        const areaImagens = document.createElement("div");
+        areaImagens.className = "card-imagens";
+
+        imagens.forEach(function (url) {
+            try {
+                const imagemUrl = new URL(url, window.location.href);
+                if (imagemUrl.protocol !== "http:" && imagemUrl.protocol !== "https:") {
+                    return;
+                }
+
+                const imagem = document.createElement("img");
+                imagem.src = imagemUrl.href;
+                imagem.alt = "Foto da " + String(imovel.nome || "kitnet");
+                areaImagens.appendChild(imagem);
+            } catch (erro) {
+                console.error("Link de imagem inválido no cadastro do imóvel.", erro);
+            }
+        });
+
+        const informacoes = document.createElement("div");
+        informacoes.className = "card-info";
+
+        const nome = document.createElement("h3");
+        nome.textContent = String(imovel.nome || "");
+
+        const local = document.createElement("p");
+        local.className = "local";
+        local.textContent = "📍 " + String(imovel.local || "");
+
+        const descricao = document.createElement("p");
+        descricao.textContent = String(imovel.descricao || "");
+
+        const preco = document.createElement("h2");
+        preco.appendChild(document.createTextNode(
+            "R$ " + (Number(imovel.preco) || 0).toLocaleString("pt-BR", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + " "
+        ));
+        const periodo = document.createElement("small");
+        periodo.textContent = "/mês";
+        preco.appendChild(periodo);
+
+        const link = document.createElement("a");
+        link.className = "btn btn-interesse";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute("aria-label", "Conversar no WhatsApp sobre " + String(imovel.nome || "o imóvel"));
+        link.href = "https://wa.me/5541998542196?text=" + encodeURIComponent(
+            'Olá! Tenho interesse no imóvel "' + String(imovel.nome || "") +
+            '" localizado em ' + String(imovel.local || "") + "."
+        );
+
+        const icone = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        icone.setAttribute("class", "icone-interesse");
+        icone.setAttribute("viewBox", "0 0 24 24");
+        icone.setAttribute("aria-hidden", "true");
+        const forma = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        forma.setAttribute("d", "m12 2 3.09 6.26 6.91 1-5 4.87 1.18 6.87L12 17.76l-6.18 3.24L7 14.13 2 9.26l6.91-1L12 2z");
+        icone.appendChild(forma);
+        link.appendChild(icone);
+        link.appendChild(document.createTextNode("Tenho Interesse no WhatsApp"));
+
+        informacoes.append(nome, local, descricao, preco, link);
+        card.append(areaImagens, informacoes);
+        listaImoveis.appendChild(card);
+    }
+
+    imoveisIniciais.forEach(adicionarImovel);
+
+    fetch("cadastros.json")
+        .then(function (resposta) {
+            if (!resposta.ok) {
+                throw new Error("Não foi possível carregar cadastros.json (HTTP " + resposta.status + ").");
+            }
+            return resposta.json();
+        })
+        .then(function (cadastros) {
+            if (!Array.isArray(cadastros)) {
+                throw new Error("O arquivo cadastros.json não contém uma lista válida.");
+            }
+            cadastros.forEach(adicionarImovel);
+        })
+        .catch(function (erro) {
+            console.error("Erro ao carregar os imóveis cadastrados.", erro);
+            const aviso = document.createElement("p");
+            aviso.className = "contato-erro";
+            aviso.setAttribute("role", "alert");
+            aviso.textContent = "Não foi possível carregar os imóveis cadastrados. Tente novamente mais tarde.";
+            listaImoveis.appendChild(aviso);
+        });
+</script>
+
+</body>
+</html>
