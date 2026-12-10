@@ -58,11 +58,8 @@ $kitnets = [
         "imagem" => "https://storage.robustcrm.com.br/souzagomes/files/imoveis__condominios/2885/media/gloria-tower-residence-jardim-gloria-juiz-de-fora-mg--66bda264--small.jpg",
         "descricao" => "Preços acessiveis"
 
-
-
-
     ],
-    
+ 
     
     
     
